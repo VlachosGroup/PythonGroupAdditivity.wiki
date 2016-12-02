@@ -30,13 +30,13 @@ Loading the package requires you to not only load up library, but also loading u
 from VGA.GroupAdd.Library import GroupLibrary
 import VGA.ThermoChem
 ```
-importing VGA.ThermoChem append a ThermoChem module to group additivity library module that is used to estimate thermodynamic properties. The code won't work if VGA.ThermoChem is not loaded. 
+importing VGA.ThermoChem append a ThermoChem module to group additivity library module that is used to estimate thermodynamic properties. The code won't work if VGA.ThermoChem is not loaded. (see below)
 
 Next, we load up the scheme:
 ```
 lib = GroupLibrary.Load('benson')
 ```
-Group scheme information as well group values are all in VlachosGroupAdditivity/data folder. When you load 'benson' like above, it loads up all the scheme info that is specified in the VlachosGroupAdditivity/data/benson folder. Currently we only have classic benson gas group additivity and Salciccioli et al. surface group additivity scheme. More schemes will be added. Also see below if you are interested in creating your own scheme.
+Group additivity schemes are stored in VlachosGroupAdditivity/data folder. When you load 'benson' like above, it loads up all the scheme info that is specified in the VlachosGroupAdditivity/data/benson folder. Currently we only have classic benson gas group additivity and Salciccioli et al. surface group additivity scheme. More schemes will be added. Also see below if you are interested in creating your own scheme.
 
 Then, we get descriptors and estimate thermo. properties.
 ```
