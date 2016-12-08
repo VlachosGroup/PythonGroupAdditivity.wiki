@@ -72,3 +72,33 @@ Here red circle shows the picked central sub-group (CSG), and other red fonts in
 
 The code is smart enough that, if an atom in a molecule matches several pattern, it will give you error and which atom had multiple matching pattern. It also spits error, if an atom does not match any pattern. 
 
+# Installing latest version of RDKIT in ubuntu
+(apt rep. gives old 2013 version)
+
+install dependency
+```
+sudo apt-get build-essential python-numpy cmake python-dev sqlite3 libsqlite3-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-serialization-dev libboost-python-dev libboost-regex-dev
+```
+install boost-devel (for C++)
+```
+sudo apt-get install boost-devel
+```
+
+Building 
+
+download the latest version
+```
+cd ~/<path>/rdkitreleasexxxxxxx/
+mkdir build && cd ./build
+cmake ..
+make
+make install
+```
+modify you .bashrc
+you need : 
+```
+export RDBASE="/home/<path>/rdkitreleasexxxxxxx"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/home/<path>/rdkitreleasexxxxxxx/lib"
+export PYTHONPATH="$PYTHONPATH:/home/<path>/rdkitreleasexxxxxxx"
+export PATH="$PATH:/home/<path>/rdkitreleasexxxxxxx"
+```
