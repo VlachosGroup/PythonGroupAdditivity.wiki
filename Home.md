@@ -1,6 +1,6 @@
 Welcome to the VlachosGroupAdditivity wiki!
 
-This package contains capability to load a group additivity scheme of your interest, and estimate molecules' thermodynamic properties. This package uses SMILES string for the canonical description of molecules, and needs RDKIT installed to use.
+This package can load a group additivity scheme of your interest, and estimate molecules' thermodynamic properties. This package uses SMILES string for the description of molecules.
 
 A simple Benson's group additivity example is shown here:
 
@@ -8,7 +8,7 @@ A simple Benson's group additivity example is shown here:
 In:
 from VGA.GroupAdd.Library import GroupLibrary
 import VGA.ThermoChem
-lib = GroupLibrary.Load('benson')
+lib = GroupLibrary.Load('BensonGA')
 descriptors = lib.GetDescriptors('C1CO1')
 print descriptors
 thermochem = lib.Estimate(descriptors,'thermochem')
@@ -20,31 +20,47 @@ defaultdict(<type 'int'>, {'O(C)2': 1, 'C(C)(H)2(O)': 2, 'C1CO1': 1})
 ```
 
 # Using the package
-The package usage for user is very easy. The work flow follows:
+The package usage for user is streamlined. The work flow follows:
 * Loading the scheme
-* Get groups for a SMILES string provided
-* estimate thermodynamic properties
+* Getting groups for a SMILES string provided
+* Estimating thermodynamic properties
 
-Loading the package requires you to not only load up library, but also loading up VGA.ThermoChem:
+Importing package requires loading the library module and VGA.ThermoChem:
 ```
 from VGA.GroupAdd.Library import GroupLibrary
 import VGA.ThermoChem
 ```
-importing VGA.ThermoChem append a ThermoChem module to group additivity library module that is used to estimate thermodynamic properties. The code won't work if VGA.ThermoChem is not loaded. (see below)
+importing VGA.ThermoChem append a ThermoChem thermochemistry computation module to group additivity library module which is used to estimate thermodynamic properties. The code won't work if VGA.ThermoChem is not loaded.
 
 Next, we load up the scheme:
 ```
-lib = GroupLibrary.Load('benson')
+lib = GroupLibrary.Load('BensonGA')
 ```
-Group additivity schemes are stored in ./VlachosGroupAdditivity/data folder. When you load 'benson' like above, it loads up all the scheme info that is specified in the ./VlachosGroupAdditivity/data/benson folder. Currently we only have classic benson gas group additivity and Salciccioli et al. surface group additivity scheme. More schemes will be added. Also see below if you are interested in creating your own scheme.
+Group additivity schemes are stored in ./VlachosGroupAdditivity/data folder. When you load 'BensonGA', it reads scheme.yaml and library.yaml in ./VlachosGroupAdditivity/data/BensonGA folder. See below if you are interested in creating your own scheme.
 
-Then, we get descriptors and estimate thermo. properties.
+Next, we get descriptors and estimate thermodyamic properties.
 ```
 descriptors = lib.GetDescriptors('C1CO1')
 thermochem = lib.Estimate(descriptors,'thermochem')
 print thermochem.eval_ND_H(298.15)
 ```
-GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the library object also has a functionality to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem object is svaed within the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. thermochem module also has eval_ND_Cp and eval_ND_S definition to estimate heat capacity and entropy.
+GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the descriptor dictionary can be used to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem thermodynamic property estimation object is appended to the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. Thermochem module also has eval_ND_Cp and eval_ND_S definition to estimate heat capacity and entropy.
+
+**Important notes for using surface group additivity scheme**
+In RDKit, transition metal must be written in square bracket, i.e. [Pt].
+
+Salciccioli et al 2012 GA scheme, and Gu et al 2017 GA scheme both assigns the number of connectivity surface atom as the valence electrons. For example, consider an adsorbate below:
+![](http://i.imgur.com/gS4SNGj.png)
+Here, the molecule is CH2CHCHCH2OH, black, white, red, and blue spheres represent carbon, hydrogen, oxygen and platinum atoms, respectively. Three carbons each have one "hanging" valence electron interacting with surface. As the diagram shows, the two electrons from the two carbons at the center of molecule bonded to a single Pt atom together through a pi-mode interaction. However, these GA schemes do not require these binding mode information, and SMILES is written so that these two carbons are bonded to two separate Pt atoms. i.e. C([Pt])C([Pt])C([Pt])CO is used instead of C([Pt])C([Pt]1)C1CO.
+Here is an another example:
+![](http://i.imgur.com/2Hh95Bh.png)
+Here, the molecule is CHOHCH2CCOH. In this example, the carbon at the right side has two valence electron, but bonded to a single Pt atom, seemingly making a double bond. The same rule applies here and the carbon will be described as bound to two Pt atom with single bond. i.e. C(O)([Pt])CC([Pt])([Pt])C([Pt])([Pt])O is used instead of C(O)([Pt])CC([Pt])([Pt])C(=[Pt])O
+
+RDkit, for some reason, cannot read SMILES of hydrogen bound to surface (e.g. [HPt], [H][Pt]). I recommend simply using the hydrogen thermodynamic properties provided in our publications.
+
+The C=O carbonyl group of a molecule can either bonded to the surface with single bond each removing the double between C and O, or stay as C=O non-interacting with the surface. The group additivity can differentiate when an adsorbate is a former or latter case. E.g. C=O for the former case, or C([Pt])O([Pt]) for the latter case.
+
+In the Gu et al. 2017 GA scheme, methane and CO2 in the gas phase is differentiated from chemisorbed methane and CO2. There are energetic difference due to dispersion interaction. To compute thermodynamic property for chemisorbed species, use SMILES of C~[Pt] for methane and C(=O)(=O)~[Pt] for CO2. ~ represents a partial weak bond. 
 
 # Scheme 
 This section explains the structure of the schemes stored in ./VlachosGroupAdditivity/data folder as well as code flow of the loading. When the VGA.GroupAdd.Library.Load is called, it first see if there is a matching folder name in the scheme folder, and, if not found, treat it as a path to a folder that has scheme information. Then, it reads library.yaml and scheme.yaml file that is in the folder.
@@ -62,43 +78,10 @@ Scheme.yaml contains 4 sub data:
 * other_descriptors: This list contains any other corrections that doesn't follow the group scheme. 
 
 # Group assigning mechanism
-The mechanism basically go through all the patterns listed in the scheme.yaml and assign the sub-group to each atom in the molecule. For example, the sub-group 'C' is a sp3 hybridized carbon, thus the pattern listed in scheme.yaml has this info, and the code looks for any carbon with sp3 hybridized. 
+Given an example group A(B)<sup>b</sup>(C)<sup>c</sup>(D)<sup>d</sup>..., A is called central sub-group, and B C and D in parentheses are called peripheral sub-group in our work. b,c,d are the frequency of the sub-group. The algorithm goes through all the patterns listed in the scheme.yaml and assign the central and peripheral sub-group to each atom in the molecule. For example, the sub-group 'C' is a sp3 hybridized carbon, thus the pattern listed in scheme.yaml has sp3 connectivity info, and the code looks for any carbon with sp3 hybridization. 
 
-For each atom in molecule, the code assign central sub-group as well as peripheral sub-group to each atom. The difference between these two can be simply explained by an example. Typically, central sub-group of a group is hetero atom; e.g. Carbon, Oxygen. But, Hydrogen is never a central sub-group. Thus while the code assign peripheral sub-group as 'H', it does not assign 'none' for central sub-group, because it's never a central sub-group.
-
-Then, the code go through all the atoms with assigned central sub-group, and looks at the connected atoms' peripheral sub-group and make up a group. See an ethane example below:
+Next, the code go through each atoms again, and use assigned sub-groups to make up a group. See an ethane example below:
 ![](http://i.imgur.com/G9dOmGM.png)
 Here red circle shows the picked central sub-group (CSG), and other red fonts in connected atom represents the picked peripheral sub-group (psg) to make up a group.
 
-The code is smart enough that, if an atom in a molecule matches several pattern, it will give you error and which atom had multiple matching pattern. It also spits error, if an atom does not match any pattern. 
-
-# Installing latest version of RDKIT in ubuntu
-(apt rep. gives old 2013 version)
-
-install dependency
-```
-sudo apt-get build-essential python-numpy cmake python-dev sqlite3 libsqlite3-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-serialization-dev libboost-python-dev libboost-regex-dev
-```
-install boost-devel (for C++)
-```
-sudo apt-get install boost-devel
-```
-
-Building 
-
-download the latest version
-```
-cd ~/<path>/rdkitreleasexxxxxxx/
-mkdir build && cd ./build
-cmake ..
-make
-make install
-```
-modify you .bashrc
-you need : 
-```
-export RDBASE="/home/<path>/rdkitreleasexxxxxxx"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/home/<path>/rdkitreleasexxxxxxx/lib"
-export PYTHONPATH="$PYTHONPATH:/home/<path>/rdkitreleasexxxxxxx"
-export PATH="$PATH:/home/<path>/rdkitreleasexxxxxxx"
-```
+The code is smart enough that, if an atom in a molecule matches several pattern, it will give you error and which atom had multiple matching pattern. It also spits error, if an atom does not match any pattern. Thus, giving you an ability to debug your group scheme.
