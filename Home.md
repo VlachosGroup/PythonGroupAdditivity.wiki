@@ -46,15 +46,17 @@ print thermochem.eval_ND_H(298.15)
 ```
 GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the descriptor dictionary can be used to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem thermodynamic property estimation object is appended to the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. Thermochem module also has eval_ND_Cp and eval_ND_S definition to estimate heat capacity and entropy.
 
-#Important notes for using surface group additivity scheme
+#I mportant notes for using surface group additivity scheme
 
 In RDKit, transition metal must be written in square bracket, i.e. [Pt].
 
 Salciccioli et al 2012 GA scheme, and Gu et al 2017 GA scheme both assigns the number of connectivity surface atom as the valence electrons. For example, consider an adsorbate below:
 ![](http://i.imgur.com/gS4SNGj.png)
+
 Here, the molecule is CH2CHCHCH2OH, black, white, red, and blue spheres represent carbon, hydrogen, oxygen and platinum atoms, respectively. Three carbons each have one "hanging" valence electron interacting with surface. As the diagram shows, the two electrons from the two carbons at the center of molecule bonded to a single Pt atom together through a pi-mode interaction. However, these GA schemes do not require these binding mode information, and SMILES is written so that these two carbons are bonded to two separate Pt atoms. i.e. C([Pt])C([Pt])C([Pt])CO is used instead of C([Pt])C([Pt]1)C1CO.
 Here is an another example:
 ![](http://i.imgur.com/2Hh95Bh.png)
+
 Here, the molecule is CHOHCH2CCOH. In this example, the carbon at the right side has two valence electron, but bonded to a single Pt atom, seemingly making a double bond. The same rule applies here and the carbon will be described as bound to two Pt atom with single bond. i.e. C(O)([Pt])CC([Pt])([Pt])C([Pt])([Pt])O is used instead of C(O)([Pt])CC([Pt])([Pt])C(=[Pt])O
 
 RDkit, for some reason, cannot read SMILES of hydrogen bound to surface (e.g. [HPt], [H][Pt]). I recommend simply using the hydrogen thermodynamic properties provided in our publications.
