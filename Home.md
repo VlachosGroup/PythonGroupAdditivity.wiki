@@ -46,7 +46,8 @@ print thermochem.eval_ND_H(298.15)
 ```
 GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the descriptor dictionary can be used to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem thermodynamic property estimation object is appended to the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. Thermochem module also has eval_ND_Cp and eval_ND_S definition to estimate heat capacity and entropy.
 
-**Important notes for using surface group additivity scheme**
+#Important notes for using surface group additivity scheme
+
 In RDKit, transition metal must be written in square bracket, i.e. [Pt].
 
 Salciccioli et al 2012 GA scheme, and Gu et al 2017 GA scheme both assigns the number of connectivity surface atom as the valence electrons. For example, consider an adsorbate below:
