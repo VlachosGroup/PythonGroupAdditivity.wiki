@@ -50,18 +50,18 @@ GetDescriptors command breaks down a given molecular graph into groups and corre
 
 In RDKit, transition metal must be written in square bracket, i.e. [Pt].
 
-Salciccioli et al 2012 GA scheme, and Gu et al 2017 GA scheme both assigns the number of connectivity surface atom as the valence electrons. For example, consider an adsorbate below:
+Salciccioli et al 2012 GA scheme, and Gu et al 2017 GA scheme both assigns the number of connected surface atom as the number of valence electrons. For example, consider an adsorbate below:
 ![](http://i.imgur.com/gS4SNGj.png)
 
-Here, the molecule is CH2CHCHCH2OH, black, white, red, and blue spheres represent carbon, hydrogen, oxygen and platinum atoms, respectively. Three carbons each have one "hanging" valence electron interacting with surface. As the diagram shows, the two electrons from the two carbons at the center of molecule bonded to a single Pt atom together through a pi-mode interaction. However, these GA schemes do not require these binding mode information, and SMILES is written so that these two carbons are bonded to two separate Pt atoms. i.e. C([Pt])C([Pt])C([Pt])CO is used instead of C([Pt])C([Pt]1)C1CO.
+Here, the molecule is CH2CHCHCH2OH, black, white, red, and blue spheres represent carbon, hydrogen, oxygen and platinum atoms, respectively. Three carbons each have one "hanging" valence electron interacting with surface. As the diagram shows, the two electrons from the two carbons at the center are interacting with a single Pt atom together through a pi-mode interaction. However, these GA schemes do not require these binding mode information, and SMILES is written so that these two carbons are bonded to two separate Pt atoms. i.e. C([Pt])C([Pt])C([Pt])CO is used instead of C([Pt])C([Pt]1)C1CO.
 Here is an another example:
 ![](http://i.imgur.com/2Hh95Bh.png)
 
-Here, the molecule is CHOHCH2CCOH. In this example, the carbon at the right side has two valence electron, but bonded to a single Pt atom, seemingly making a double bond. The same rule applies here and the carbon will be described as bound to two Pt atom with single bond. i.e. C(O)([Pt])CC([Pt])([Pt])C([Pt])([Pt])O is used instead of C(O)([Pt])CC([Pt])([Pt])C(=[Pt])O
+Here, the molecule is CHOHCH2CCOH. In this example, the carbon at the right side has two valence electron, but bonded to a single Pt atom, seemingly making a double bond. The same rule applies here and the connectivity to surface atom will be described as two Pt atom with single bond. i.e. C(O)([Pt])CC([Pt])([Pt])C([Pt])([Pt])O is used instead of C(O)([Pt])CC([Pt])([Pt])C(=[Pt])O
 
-RDkit, for some reason, cannot read SMILES of hydrogen bound to surface (e.g. [HPt], [H][Pt]). I recommend simply using the hydrogen thermodynamic properties provided in our publications.
+RDkit, for some reason, cannot read SMILES of hydrogen bonded to the surface (e.g. [HPt], [H][Pt] do not work). I recommend simply using the hydrogen thermodynamic properties provided in our publications.
 
-The C=O carbonyl group of a molecule can either bonded to the surface with single bond each removing the double between C and O, or stay as C=O non-interacting with the surface. The group additivity can differentiate when an adsorbate is a former or latter case. E.g. C=O for the former case, or C([Pt])O([Pt]) for the latter case.
+The C=O carbonyl group of a molecule can either bond to the surface with single bond each removing the double between C and O, or stay as C=O non-interacting with the surface. The surface group additivity can differentiate when an adsorbate has a former or latter case. E.g. C=O for the former case, or C([Pt])O([Pt]) for the latter case.
 
 In the Gu et al. 2017 GA scheme, methane and CO2 in the gas phase is differentiated from chemisorbed methane and CO2. There are energetic difference due to dispersion interaction. To compute thermodynamic property for chemisorbed species, use SMILES of C~[Pt] for methane and C(=O)(=O)~[Pt] for CO2. ~ represents a partial weak bond. 
 
