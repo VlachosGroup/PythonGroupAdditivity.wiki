@@ -36,7 +36,11 @@ Next, we load up the scheme:
 ```
 lib = GroupLibrary.Load('BensonGA')
 ```
-Group additivity schemes are stored in ./VlachosGroupAdditivity/data folder. When you load 'BensonGA', it reads scheme.yaml and library.yaml in ./VlachosGroupAdditivity/data/BensonGA folder. See below if you are interested in creating your own scheme.
+Group additivity schemes are stored in ./VlachosGroupAdditivity/data folder. When you load 'BensonGA', it reads scheme.yaml and library.yaml in ./VlachosGroupAdditivity/data/BensonGA folder. See below if you are interested in creating your own scheme. Below are the list of the scheme names:
+* "BensonGA" S. W. Benson, J. H. Buss. "Additivity Rules for the Estimation of Molecular Properties. Thermodynamic Properties". _Journal of Chemical Education_, **1965**, _42_, 502-518
+* "SalciccioliGA2012" M. Salciccioli, S. M. Edie, D. G. Vlachos. "Adsorption of Acid, Ester, and Ether Functional Groups on Pt: Fast Prediction of Thermochemical Properties of Adsorbed Oxygenates via DFT-Based Group Additivity Methods" _Journal of Physical Chemistry C_, **2012**, _116_ (2), 1873-1886
+* "GuSolventGA2017Aq" G. H. Gu, B. Schweitzer, C. Michel, S. Stephan, S. Philippe, D. G. Vlachos  "Group Additivity for Aqueous Phase Thermochemical Properties of Alcohols on Pt(111)". _Journal of Physical Chemistry C_, submitted. _(Aqueous Phase)_
+* "GuSolventGA2017Vac" G. H. Gu, B. Schweitzer, C. Michel, S. Stephan, S. Philippe, D. G. Vlachos  "Group Additivity for Aqueous Phase Thermochemical Properties of Alcohols on Pt(111)". _Journal of Physical Chemistry C_, submitted. _(Vacuum Phase)_
 
 Next, we get descriptors and estimate thermodyamic properties.
 ```
