@@ -48,7 +48,10 @@ descriptors = lib.GetDescriptors('C1CO1')
 thermochem = lib.Estimate(descriptors,'thermochem')
 print thermochem.eval_ND_H(298.15)
 ```
-GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the descriptor dictionary can be used to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem thermodynamic property estimation object is appended to the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. Thermochem module also has eval_ND_Cp and eval_ND_S definition to estimate heat capacity and entropy.
+GetDescriptors command breaks down a given molecular graph into groups and corrections. Then the descriptor dictionary can be used to estimate thermochemical properties. When VGA.ThermoChem is imported, the ThemoChem thermodynamic property estimation object is appended to the group additivity library module. By specifying 'thermochem' in the second input, you are asking the software to use ThermoChem object for property estimation. Then, the created objective can be used to estimate thermochemical properties at given temperature. Thermochem module also has:
+* eval_ND_Cp
+* eval_ND_S 
+definitions to estimate heat capacity and entropy.
 
 # Important notes for using surface group additivity scheme
 
