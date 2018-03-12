@@ -56,9 +56,9 @@ GetDescriptors command breaks down a given molecular graph into groups and corre
 definitions to estimate heat capacity and entropy.
 
 If the scheme comes with uncertainty quantification information, following is available as well:
-* eval_ND_Cp_CI(temperature, percentile)
-* eval_ND_S_CI(temperature, percentile)
-* eval_ND_S_CI(temperature, percentile)
+* eval_ND_Cp_SE(temperature)
+* eval_ND_S_SE(temperature)
+* eval_ND_S_SE(temperature)
 
 # Important notes for using surface group additivity scheme
 
